@@ -27,8 +27,8 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => ({
   categories: tool.category ? [tool.category] : ['General'],
   pricing: 'Free' as Pricing, // Placeholder
   source: tool.source,
-  image: tool.image || `https://picsum.photos/seed/${slugify(tool.name)}-${index}/600/400`,
-  imageHint: 'abstract image'
+  image: tool.image || `https://image.thum.io/get/width/600/crop/400/${tool.url || 'https://example.com'}`,
+  imageHint: 'website screenshot'
 }));
 
 export const directories: Directory[] = uniqueDirectories
@@ -42,8 +42,8 @@ export const directories: Directory[] = uniqueDirectories
   categories: ['General AI Tools'], // Placeholder
   source: dir.source,
   verified: false, // Placeholder,
-  image: dir.image || `https://picsum.photos/seed/dir-${slugify(dir.name)}-${index}/600/400`,
-  imageHint: 'abstract image'
+  image: `https://image.thum.io/get/width/600/crop/400/${dir.url || 'https://example.com'}`,
+  imageHint: 'website screenshot'
 }));
 
 
