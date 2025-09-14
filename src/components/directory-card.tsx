@@ -22,37 +22,52 @@ export function DirectoryCard({ directory }: DirectoryCardProps) {
     if (dr > 0) return 1;
     return 0;
   };
+  
+  const getRatingColor = (dr: number | null | undefined) => {
+    if (dr === null || dr === undefined) return "text-muted-foreground";
+    if (dr >= 80) return "text-green-600";
+    if (dr >= 60) return "text-green-500";
+    if (dr >= 40) return "text-yellow-500";
+    if (dr >= 20) return "text-orange-500";
+    return "text-red-500";
+  };
 
   const starRating = getStarRating(directory.domainRating);
 
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <CardHeader>
-        <div className="aspect-[3/2] relative mb-4">
+         <div className="flex justify-between items-start">
+          <div className="flex-grow">
+            <CardTitle className="text-lg leading-tight pr-4">{directory.name}</CardTitle>
+          </div>
+          {directory.domainRating != null && (
+            <div className={cn("text-sm font-bold whitespace-nowrap", getRatingColor(directory.domainRating))}>
+              DR: {directory.domainRating}
+            </div>
+          )}
+        </div>
+        <div className="aspect-[3/2] relative my-4">
           <Image
             src={directory.image}
             alt={directory.name}
             fill
-            className="object-cover rounded-t-lg"
+            className="object-cover rounded-md"
             data-ai-hint={directory.imageHint}
           />
         </div>
-        <CardTitle className="text-lg leading-tight">{directory.name}</CardTitle>
-        <div className="flex flex-wrap gap-x-4 gap-y-2 pt-2 items-center">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 items-center">
             {directory.domainRating != null && (
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={cn(
-                        "h-4 w-4",
-                        i < starRating ? "text-yellow-400 fill-yellow-400" : "text-gray-300 dark:text-gray-600"
-                      )}
-                    />
-                  ))}
-                </div>
-                <span className="text-xs text-muted-foreground font-medium">DR: {directory.domainRating}</span>
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={cn(
+                      "h-4 w-4",
+                      i < starRating ? "text-yellow-400 fill-yellow-400" : "text-gray-300 dark:text-gray-600"
+                    )}
+                  />
+                ))}
               </div>
             )}
             {directory.verified && (
