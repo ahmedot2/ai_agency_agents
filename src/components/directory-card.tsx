@@ -38,18 +38,21 @@ export function DirectoryCard({ directory }: DirectoryCardProps) {
           />
         </div>
         <CardTitle className="text-lg leading-tight">{directory.name}</CardTitle>
-        <div className="flex flex-wrap gap-2 pt-2 items-center">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 pt-2 items-center">
             {directory.domainRating != null && (
-               <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={cn(
-                      "h-4 w-4",
-                      i < starRating ? "text-yellow-400 fill-yellow-400" : "text-gray-300 dark:text-gray-600"
-                    )}
-                  />
-                ))}
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={cn(
+                        "h-4 w-4",
+                        i < starRating ? "text-yellow-400 fill-yellow-400" : "text-gray-300 dark:text-gray-600"
+                      )}
+                    />
+                  ))}
+                </div>
+                <span className="text-xs text-muted-foreground font-medium">DR: {directory.domainRating}</span>
               </div>
             )}
             {directory.verified && (
