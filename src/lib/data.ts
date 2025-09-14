@@ -19,8 +19,8 @@ const uniqueDirectories = directoriesData.reduce((acc: any[], current) => {
 }, []);
 
 
-export const tools: Tool[] = uniqueTools.map((tool: any) => ({
-  id: slugify(tool.name),
+export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => ({
+  id: `${slugify(tool.name)}-${index}`,
   name: tool.name,
   description: tool.description || 'No description available.',
   url: tool.url || '#',
@@ -31,8 +31,8 @@ export const tools: Tool[] = uniqueTools.map((tool: any) => ({
   imageHint: 'abstract image'
 }));
 
-export const directories: Directory[] = uniqueDirectories.map((dir: any) => ({
-  id: slugify(dir.name),
+export const directories: Directory[] = uniqueDirectories.map((dir: any, index: number) => ({
+  id: `${slugify(dir.name)}-${index}`,
   name: dir.name,
   url: dir.url || '#',
   description: dir.description || 'No description available.',
