@@ -27,11 +27,13 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => ({
   categories: tool.category ? [tool.category] : ['General'],
   pricing: 'Free' as Pricing, // Placeholder
   source: tool.source,
-  image: tool.image || `https://picsum.photos/seed/${slugify(tool.name)}/600/400`,
+  image: tool.image || `https://picsum.photos/seed/${slugify(tool.name)}-${index}/600/400`,
   imageHint: 'abstract image'
 }));
 
-export const directories: Directory[] = uniqueDirectories.map((dir: any, index: number) => ({
+export const directories: Directory[] = uniqueDirectories
+  .sort((a, b) => (b.domainRating || 0) - (a.domainRating || 0))
+  .map((dir: any, index: number) => ({
   id: `${slugify(dir.name)}-${index}`,
   name: dir.name,
   url: dir.url || '#',
@@ -40,7 +42,7 @@ export const directories: Directory[] = uniqueDirectories.map((dir: any, index: 
   categories: ['General AI Tools'], // Placeholder
   source: dir.source,
   verified: false, // Placeholder
-  image: `https://picsum.photos/seed/${slugify(dir.name)}/600/400`,
+  image: `https://picsum.photos/seed/${slugify(dir.name)}-${index}/600/400`,
   imageHint: 'abstract image'
 }));
 
@@ -51,3 +53,5 @@ export const allCategories = {
 };
 
 export const allPricing: Array<Tool['pricing']> = ['Free', 'Freemium', 'Paid', 'Contact for pricing'];
+
+    

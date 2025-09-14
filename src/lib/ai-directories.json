@@ -1,11 +1,5 @@
+
 [
-  {
-    "name": "Next AI Tool (Featured)",
-    "url": "https://nextaitool.com?ref=thenextaidirectory.com",
-    "domainRating": 27,
-    "description": "The best new AI tools, every day",
-    "source": "top-ai-directories"
-  },
   {
     "name": "AI Tools by Neil Patel",
     "url": "https://thenextaidirectory.com/go/ai-tools-by-neil-patel",
@@ -417,6 +411,13 @@
     "url": "https://thenextaidirectory.com/go/free-ai-tool",
     "domainRating": 28,
     "description": "List of best & latest free AI tools",
+    "source": "top-ai-directories"
+  },
+  {
+    "name": "Next AI Tool (Featured)",
+    "url": "https://nextaitool.com?ref=thenextaidirectory.com",
+    "domainRating": 27,
+    "description": "The best new AI tools, every day",
     "source": "top-ai-directories"
   },
   {
@@ -847,3 +848,5 @@
     "source": "top-ai-directories"
   }
 ]
+
+    
