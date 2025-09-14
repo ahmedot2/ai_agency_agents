@@ -89,6 +89,116 @@ export const tools: Tool[] = [
     image: 'https://picsum.photos/seed/8/600/400',
     imageHint: 'chart graph'
   },
+  {
+    id: 'artflow',
+    name: 'ArtFlow',
+    description: 'Generate stunning AI art from text prompts.',
+    url: '#',
+    categories: ['Image Generation', 'Art'],
+    pricing: 'Freemium',
+    source: 'thataicollection',
+    image: 'https://picsum.photos/seed/9/600/400',
+    imageHint: 'paint palette'
+  },
+  {
+    id: 'summarizeit',
+    name: 'SummarizeIt',
+    description: 'Summarize long articles, videos, and documents in seconds.',
+    url: '#',
+    categories: ['Productivity', 'Text Summarization'],
+    pricing: 'Free',
+    source: 'ai-collection',
+    image: 'https://picsum.photos/seed/10/600/400',
+    imageHint: 'book summary'
+  },
+  {
+    id: 'slidecraft',
+    name: 'SlideCraft',
+    description: 'AI-powered presentation builder that designs slides for you.',
+    url: '#',
+    categories: ['Productivity', 'Presentations'],
+    pricing: 'Paid',
+    source: 'thataicollection',
+    image: 'https://picsum.photos/seed/11/600/400',
+    imageHint: 'presentation slides'
+  },
+  {
+    id: 'chattutor',
+    name: 'ChatTutor',
+    description: 'Your personal AI tutor for any subject.',
+    url: '#',
+    categories: ['Education', 'Chatbot'],
+    pricing: 'Freemium',
+    source: 'ai-collection',
+    image: 'https://picsum.photos/seed/12/600/400',
+    imageHint: 'learning graduation'
+  },
+  {
+    id: 'dataviz',
+    name: 'DataViz',
+    description: 'Create interactive charts and graphs from your data.',
+    url: '#',
+    categories: ['Data Analysis', 'Developer Tools'],
+    pricing: 'Paid',
+    source: 'ai-collection',
+    image: 'https://picsum.photos/seed/13/600/400',
+    imageHint: 'data chart'
+  },
+  {
+    id: 'logomaker',
+    name: 'LogoMaker',
+    description: 'Generate professional logos for your business instantly.',
+    url: '#',
+    categories: ['Design', 'Branding'],
+    pricing: 'Freemium',
+    source: 'thataicollection',
+    image: 'https://picsum.photos/seed/14/600/400',
+    imageHint: 'logo design'
+  },
+  {
+    id: 'podmagic',
+    name: 'PodMagic',
+    description: 'AI-powered podcast editing and enhancement.',
+    url: '#',
+    categories: ['Audio Editing', 'Podcast'],
+    pricing: 'Paid',
+    source: 'ai-collection',
+    image: 'https://picsum.photos/seed/15/600/400',
+    imageHint: 'microphone audio'
+  },
+  {
+    id: 'healthai',
+    name: 'HealthAI',
+    description: 'AI-driven health and wellness insights.',
+    url: '#',
+    categories: ['Health', 'Lifestyle'],
+    pricing: 'Freemium',
+    source: 'thataicollection',
+    image: 'https://picsum.photos/seed/16/600/400',
+    imageHint: 'health wellness'
+  },
+  {
+    id: 'interiorai',
+    name: 'InteriorAI',
+    description: 'Redesign your room with AI-generated interior design concepts.',
+    url: '#',
+    categories: ['Design', 'Lifestyle'],
+    pricing: 'Freemium',
+    source: 'ai-collection',
+    image: 'https://picsum.photos/seed/17/600/400',
+    imageHint: 'living room'
+  },
+  {
+    id: 'storyforge',
+    name: 'StoryForge',
+    description: 'Collaborative AI storytelling and world-building.',
+    url: '#',
+    categories: ['Writing', 'Gaming'],
+    pricing: 'Free',
+    source: 'thataicollection',
+    image: 'https://picsum.photos/seed/18/600/400',
+    imageHint: 'fantasy world'
+  }
 ];
 
 export const directories: Directory[] = [

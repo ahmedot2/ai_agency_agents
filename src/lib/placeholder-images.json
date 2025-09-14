@@ -50,6 +50,66 @@
       "imageHint": "chart graph"
     },
     {
+      "id": "artflow",
+      "description": "AI art generator",
+      "imageUrl": "https://picsum.photos/seed/9/600/400",
+      "imageHint": "paint palette"
+    },
+    {
+      "id": "summarizeit",
+      "description": "AI text summarizer",
+      "imageUrl": "https://picsum.photos/seed/10/600/400",
+      "imageHint": "book summary"
+    },
+    {
+      "id": "slidecraft",
+      "description": "AI presentation builder",
+      "imageUrl": "https://picsum.photos/seed/11/600/400",
+      "imageHint": "presentation slides"
+    },
+    {
+      "id": "chattutor",
+      "description": "AI tutor chatbot",
+      "imageUrl": "https://picsum.photos/seed/12/600/400",
+      "imageHint": "learning graduation"
+    },
+    {
+      "id": "dataviz",
+      "description": "AI data visualization tool",
+      "imageUrl": "https://picsum.photos/seed/13/600/400",
+      "imageHint": "data chart"
+    },
+    {
+      "id": "logomaker",
+      "description": "AI logo generator",
+      "imageUrl": "https://picsum.photos/seed/14/600/400",
+      "imageHint": "logo design"
+    },
+    {
+      "id": "podmagic",
+      "description": "AI podcast editor",
+      "imageUrl": "https://picsum.photos/seed/15/600/400",
+      "imageHint": "microphone audio"
+    },
+    {
+      "id": "healthai",
+      "description": "AI health and wellness platform",
+      "imageUrl": "https://picsum.photos/seed/16/600/400",
+      "imageHint": "health wellness"
+    },
+    {
+      "id": "interiorai",
+      "description": "AI interior design generator",
+      "imageUrl": "https://picsum.photos/seed/17/600/400",
+      "imageHint": "living room"
+    },
+    {
+      "id": "storyforge",
+      "description": "AI storytelling assistant",
+      "imageUrl": "https://picsum.photos/seed/18/600/400",
+      "imageHint": "fantasy world"
+    },
+    {
       "id": "futurepedia",
       "description": "Large AI tools directory",
       "imageUrl": "https://picsum.photos/seed/101/600/400",
