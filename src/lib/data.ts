@@ -4,7 +4,15 @@ import directoriesData from './ai-directories.json';
 
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
-export const tools: Tool[] = toolsData.map((tool: any) => ({
+const uniqueTools = toolsData.reduce((acc: any[], current) => {
+  if (!acc.find((item) => item.name === current.name)) {
+    acc.push(current);
+  }
+  return acc;
+}, []);
+
+
+export const tools: Tool[] = uniqueTools.map((tool: any) => ({
   id: slugify(tool.name),
   name: tool.name,
   description: tool.description || 'No description available.',
