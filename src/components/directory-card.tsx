@@ -37,6 +37,15 @@ export function DirectoryCard({ directory }: DirectoryCardProps) {
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <CardHeader>
+        <div className="aspect-[3/2] relative mb-4">
+          <Image
+            src={directory.image}
+            alt={directory.name}
+            fill
+            className="object-cover rounded-md"
+            data-ai-hint={directory.imageHint}
+          />
+        </div>
          <div className="flex justify-between items-start">
           <div className="flex-grow">
             <CardTitle className="text-lg leading-tight pr-4">{directory.name}</CardTitle>
@@ -47,16 +56,7 @@ export function DirectoryCard({ directory }: DirectoryCardProps) {
             </div>
           )}
         </div>
-        <div className="aspect-[3/2] relative my-4">
-          <Image
-            src={directory.image}
-            alt={directory.name}
-            fill
-            className="object-cover rounded-md"
-            data-ai-hint={directory.imageHint}
-          />
-        </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-2 items-center">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 items-center pt-2">
             {directory.domainRating != null && (
               <div className="flex items-center gap-1">
                 {[...Array(5)].map((_, i) => (
