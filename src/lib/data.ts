@@ -4,7 +4,19 @@ import directoriesData from './ai-directories.json';
 import directoryImages from './directory-images.json';
 import { PlaceHolderImages } from './placeholder-images';
 
-const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
+const slugify = (text: string) => {
+  if (typeof text !== 'string') {
+    return '';
+  }
+  const slug = text
+    .toLowerCase()
+    .replace(/\s+/g, '-') // Replace spaces with -
+    .replace(/[^\w\-]+/g, '') // Remove all non-word chars except -
+    .replace(/\-\-+/g, '-') // Replace multiple - with single -
+    .replace(/^-+/, '') // Trim - from start of text
+    .replace(/-+$/, ''); // Trim - from end of text
+  return slug || text.replace(/[^a-z0-9]/gi, '').toLowerCase(); // Fallback for empty slugs
+}
 
 const uniqueTools = toolsData.reduce((acc: any[], current) => {
   if (!acc.find((item) => item.name === current.name)) {
@@ -30,16 +42,18 @@ const getImageFor = (name: string, index: number, isDirectory = false) => {
           };
       }
   }
-
-  const slug = slugify(name);
-  const match = PlaceHolderImages.find(p => p.id === slug);
-  if (match) {
-      return {
-          url: match.imageUrl,
-          hint: match.imageHint
-      };
-  }
   
+  const slug = slugify(name);
+  if (slug) {
+      const match = PlaceHolderImages.find(p => p.id === slug);
+      if (match) {
+          return {
+              url: match.imageUrl,
+              hint: match.imageHint
+          };
+      }
+  }
+
   // Fallback to a deterministic placeholder if no specific image is found
   const fallbackIndex = index % PlaceHolderImages.length;
   const fallbackImage = PlaceHolderImages[fallbackIndex];
@@ -61,7 +75,7 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
         pricing: 'Free' as Pricing, // Placeholder
         source: tool.source,
         image: tool.image || image.url,
-        imageHint: image.hint
+        imageHint: tool.image ? slugify(tool.name) : image.hint,
     }
 });
 
