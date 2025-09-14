@@ -1,3 +1,101 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "voispark",
+      "description": "AI Voice Generator Platform",
+      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageHint": "abstract audio"
+    },
+    {
+      "id": "jobwinner",
+      "description": "AI-powered resume builder",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageHint": "professional document"
+    },
+    {
+      "id": "automusic",
+      "description": "AI Song Maker",
+      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageHint": "music notes"
+    },
+    {
+      "id": "contentgenie",
+      "description": "AI Content Generator",
+      "imageUrl": "https://picsum.photos/seed/4/600/400",
+      "imageHint": "writing keyboard"
+    },
+    {
+      "id": "vidstream",
+      "description": "AI Video Creation",
+      "imageUrl": "https://picsum.photos/seed/5/600/400",
+      "imageHint": "video film"
+    },
+    {
+      "id": "designify",
+      "description": "AI Graphic Designer",
+      "imageUrl": "https://picsum.photos/seed/6/600/400",
+      "imageHint": "digital art"
+    },
+    {
+      "id": "codehelper",
+      "description": "AI Coding Assistant",
+      "imageUrl": "https://picsum.photos/seed/7/600/400",
+      "imageHint": "code screen"
+    },
+    {
+      "id": "marketpeak",
+      "description": "AI Marketing Automation",
+      "imageUrl": "https://picsum.photos/seed/8/600/400",
+      "imageHint": "chart graph"
+    },
+    {
+      "id": "futurepedia",
+      "description": "Large AI tools directory",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "futuristic library"
+    },
+    {
+      "id": "toolpilot",
+      "description": "AI tools with user reviews",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "pilot cockpit"
+    },
+    {
+      "id": "neilpatel",
+      "description": "AI tools for marketing",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "marketing diagram"
+    },
+    {
+      "id": "theresanaiforthat",
+      "description": "Discover new AI tools",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "discovery map"
+    },
+    {
+      "id": "toolify",
+      "description": "AI websites and tools directory",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "toolbox"
+    },
+    {
+      "id": "nextaidirectory",
+      "description": "Curated list of AI directories",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "verified checkmark"
+    },
+    {
+      "id": "grabon",
+      "description": "Large directory of AI tools",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "shopping cart"
+    },
+    {
+      "id": "aitrendytools",
+      "description": "Comprehensive list of AI tools",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "trending chart"
+    }
+  ]
 }
