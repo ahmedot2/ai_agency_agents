@@ -1,6 +1,7 @@
 import type { Tool, Directory, Pricing } from './types';
 import toolsData from './ai-tools.json';
 import directoriesData from './ai-directories.json';
+import directoryImages from './directory-images.json';
 import { PlaceHolderImages } from './placeholder-images';
 
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
@@ -19,29 +20,38 @@ const uniqueDirectories = directoriesData.reduce((acc: any[], current) => {
     return acc;
   }, []);
 
-const getImageFor = (name: string, isDirectory = false) => {
-    const slug = slugify(name);
-    const match = PlaceHolderImages.find(p => p.id === slug);
-    if (match) {
-        return {
-            url: match.imageUrl,
-            hint: match.imageHint
-        }
-    }
-    if(isDirectory) {
-        return {
-            url: `https://image.thum.io/get/width/600/crop/400/noanimate/https://${slug}.com`,
-            hint: 'website screenshot'
-        }
-    }
-    return {
-        url: `https://picsum.photos/seed/${slug}/600/400`,
-        hint: 'abstract'
-    }
+const getImageFor = (name: string, index: number, isDirectory = false) => {
+  if (isDirectory) {
+      const manualImage = directoryImages.find(d => d.name === name);
+      if (manualImage) {
+          return {
+              url: manualImage.imageUrl,
+              hint: 'curated image'
+          };
+      }
+  }
+
+  const slug = slugify(name);
+  const match = PlaceHolderImages.find(p => p.id === slug);
+  if (match) {
+      return {
+          url: match.imageUrl,
+          hint: match.imageHint
+      };
+  }
+  
+  // Fallback to a deterministic placeholder if no specific image is found
+  const fallbackIndex = index % PlaceHolderImages.length;
+  const fallbackImage = PlaceHolderImages[fallbackIndex];
+
+  return {
+      url: fallbackImage.imageUrl,
+      hint: fallbackImage.imageHint
+  };
 }
 
 export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
-    const image = getImageFor(tool.name);
+    const image = getImageFor(tool.name, index);
     return {
         id: `${slugify(tool.name)}-${index}`,
         name: tool.name,
@@ -58,7 +68,7 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
 export const directories: Directory[] = uniqueDirectories
   .sort((a, b) => (b.domainRating || 0) - (a.domainRating || 0))
   .map((dir: any, index: number) => {
-    const image = getImageFor(dir.name, true);
+    const image = getImageFor(dir.name, index, true);
     return {
         id: `${slugify(dir.name)}-${index}`,
         name: dir.name,
@@ -68,7 +78,7 @@ export const directories: Directory[] = uniqueDirectories
         categories: ['General AI Tools'], // Placeholder
         source: dir.source,
         verified: false, // Placeholder,
-        image: dir.image || image.url,
+        image: image.url,
         imageHint: image.hint
     }
 });
