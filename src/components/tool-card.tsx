@@ -19,7 +19,7 @@ export function ToolCard({ tool }: ToolCardProps) {
             src={tool.image}
             alt={tool.name}
             fill
-            className="object-cover rounded-t-lg"
+            className="object-cover rounded-md"
             data-ai-hint={tool.imageHint}
           />
         </div>

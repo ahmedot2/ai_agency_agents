@@ -41,8 +41,8 @@ export const directories: Directory[] = uniqueDirectories
   domainRating: dir.domainRating,
   categories: ['General AI Tools'], // Placeholder
   source: dir.source,
-  verified: false, // Placeholder
-  image: `https://picsum.photos/seed/${slugify(dir.name)}-${index}/600/400`,
+  verified: false, // Placeholder,
+  image: dir.image || `https://picsum.photos/seed/dir-${slugify(dir.name)}-${index}/600/400`,
   imageHint: 'abstract image'
 }));
 
@@ -53,5 +53,3 @@ export const allCategories = {
 };
 
 export const allPricing: Array<Tool['pricing']> = ['Free', 'Freemium', 'Paid', 'Contact for pricing'];
-
-    
