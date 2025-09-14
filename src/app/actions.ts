@@ -1,6 +1,6 @@
 'use server';
 
-import { semanticSearchWithReasoning } from '@/ai/flows/semantic-search-with-reasoning';
+// import { semanticSearchWithReasoning } from '@/ai/flows/semantic-search-with-reasoning';
 import { tools, directories } from '@/lib/data';
 import type { Tool, Directory } from '@/lib/types';
 
@@ -11,28 +11,14 @@ export async function getSearchResults(query: string): Promise<{ results: (Tool 
     return { results: [], reasoning: '' };
   }
   
-  try {
-    const aiResponse = await semanticSearchWithReasoning({ query });
-    
-    // Normalize names for better matching
-    const allItemsMap = new Map(allItems.map(item => [item.name.toLowerCase().trim(), item]));
+  const lowercasedQuery = query.toLowerCase();
+  const searchResults = allItems.filter(item => 
+    item.name.toLowerCase().includes(lowercasedQuery) || 
+    item.description.toLowerCase().includes(lowercasedQuery)
+  );
 
-    const foundItems = aiResponse.results
-      .map(itemName => {
-        const normalizedItemName = itemName.toLowerCase().trim();
-        return allItemsMap.get(normalizedItemName);
-      })
-      .filter((item): item is Tool | Directory => !!item);
-
-    return {
-      results: foundItems,
-      reasoning: aiResponse.reasoning,
-    };
-  } catch (error) {
-    console.error("Error in semantic search:", error);
-    return {
-      results: [],
-      reasoning: "An error occurred during the search. Please try again.",
-    };
-  }
+  return {
+    results: searchResults,
+    reasoning: "Displaying results based on local data. AI-powered search is currently disabled.",
+  };
 }
