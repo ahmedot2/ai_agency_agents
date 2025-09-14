@@ -13,8 +13,8 @@ export async function getSearchResults(query: string): Promise<{ results: (Tool 
   
   const lowercasedQuery = query.toLowerCase();
   const searchResults = allItems.filter(item => 
-    item.name.toLowerCase().includes(lowercasedQuery) || 
-    item.description.toLowerCase().includes(lowercasedQuery)
+    (item.name && item.name.toLowerCase().includes(lowercasedQuery)) || 
+    (item.description && item.description.toLowerCase().includes(lowercasedQuery))
   );
 
   return {
