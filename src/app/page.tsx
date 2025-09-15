@@ -15,7 +15,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative h-[80vh] flex items-center justify-center text-center overflow-hidden">
+      <section className="relative h-[80vh] flex items-end justify-center text-center overflow-hidden pb-24">
         <video
           autoPlay
           loop
