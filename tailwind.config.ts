@@ -89,6 +89,17 @@ export default {
             height: '0',
           },
         },
+        'gradient-animation': {
+          '0%': {
+            backgroundPosition: '0% 50%',
+          },
+          '50%': {
+            backgroundPosition: '100% 50%',
+          },
+          '100%': {
+            backgroundPosition: '0% 50%',
+          },
+        },
         'shimmer': {
           '0%, 90%, 100%': {
             'background-position': 'calc(-100% - var(--shimmer-width)) 0',
@@ -101,6 +112,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'gradient-animation': 'gradient-animation 10s ease infinite',
         'shimmer': 'shimmer 4s infinite',
       },
     },
