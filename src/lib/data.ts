@@ -19,14 +19,14 @@ const slugify = (text: string) => {
 }
 
 const uniqueTools = toolsData.reduce((acc: any[], current) => {
-  if (!acc.find((item) => item.name === current.name)) {
+  if (current.name && !acc.find((item) => item.name === current.name)) {
     acc.push(current);
   }
   return acc;
 }, []);
 
 const uniqueDirectories = directoriesData.reduce((acc: any[], current) => {
-    if (!acc.find((item) => item.name === current.name)) {
+    if (current.name && !acc.find((item) => item.name === current.name)) {
       acc.push(current);
     }
     return acc;
@@ -64,14 +64,14 @@ const getImageFor = (name: string, index: number, isDirectory = false) => {
   }
 
   return {
-      url: `${imageUrl}${cacheBuster}`,
+      url: imageUrl,
       hint: imageHint
   };
 }
 
 export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
     const imageInfo = getImageFor(tool.name, index);
-    const imageUrl = tool.image ? `${tool.image}${cacheBuster}` : imageInfo.url;
+    const imageUrl = tool.image ? `${tool.image}` : imageInfo.url;
     const imageHint = tool.image ? slugify(tool.name) : imageInfo.hint;
 
     return {
@@ -82,10 +82,10 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
         categories: tool.category ? [tool.category] : ['General'],
         pricing: 'Free' as Pricing, // Placeholder
         source: tool.source,
-        image: imageUrl,
+        image: `${imageUrl}${imageUrl.includes('picsum.photos') ? '' : cacheBuster}`,
         imageHint: imageHint,
     }
-});
+}).filter(tool => tool.name);
 
 export const directories: Directory[] = uniqueDirectories
   .sort((a, b) => (b.domainRating || 0) - (a.domainRating || 0))
@@ -100,15 +100,15 @@ export const directories: Directory[] = uniqueDirectories
         categories: ['General AI Tools'], // Placeholder
         source: dir.source,
         verified: false, // Placeholder,
-        image: image.url,
+        image: `${image.url}${image.url.includes('picsum.photos') ? '' : cacheBuster}`,
         imageHint: image.hint
     }
-});
+}).filter(dir => dir.name);
 
 
 export const allCategories = {
-  tools: [...new Set(tools.flatMap(t => t.categories))],
-  directories: [...new Set(directories.flatMap(d => d.categories))],
+  tools: [...new Set(tools.flatMap(t => t.categories))].sort(),
+  directories: [...new Set(directories.flatMap(d => d.categories))].sort(),
 };
 
 export const allPricing: Array<Tool['pricing']> = ['Free', 'Freemium', 'Paid', 'Contact for pricing'];
