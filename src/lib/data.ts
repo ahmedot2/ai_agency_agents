@@ -32,40 +32,48 @@ const uniqueDirectories = directoriesData.reduce((acc: any[], current) => {
     return acc;
   }, []);
 
+const cacheBuster = `?v=${new Date().getTime()}`;
+
 const getImageFor = (name: string, index: number, isDirectory = false) => {
+  let imageUrl;
+  let imageHint = 'website screenshot';
+
   if (isDirectory) {
       const manualImage = directoryImages.find(d => d.name === name);
-      if (manualImage) {
-          return {
-              url: manualImage.imageUrl,
-              hint: 'curated image'
-          };
+      if (manualImage && manualImage.imageUrl) {
+          imageUrl = manualImage.imageUrl;
+          imageHint = 'curated image';
       }
   }
   
-  const slug = slugify(name);
-  if (slug) {
-      const match = PlaceHolderImages.find(p => p.id === slug);
-      if (match) {
-          return {
-              url: match.imageUrl,
-              hint: match.imageHint
-          };
-      }
+  if (!imageUrl) {
+    const slug = slugify(name);
+    const match = PlaceHolderImages.find(p => p.id === slug);
+    if (match) {
+        imageUrl = match.imageUrl;
+        imageHint = match.imageHint;
+    }
   }
 
   // Fallback to a deterministic placeholder if no specific image is found
-  const fallbackIndex = index % PlaceHolderImages.length;
-  const fallbackImage = PlaceHolderImages[fallbackIndex];
+  if (!imageUrl) {
+    const fallbackIndex = index % PlaceHolderImages.length;
+    const fallbackImage = PlaceHolderImages[fallbackIndex];
+    imageUrl = fallbackImage.imageUrl;
+    imageHint = fallbackImage.imageHint;
+  }
 
   return {
-      url: fallbackImage.imageUrl,
-      hint: fallbackImage.imageHint
+      url: `${imageUrl}${cacheBuster}`,
+      hint: imageHint
   };
 }
 
 export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
-    const image = getImageFor(tool.name, index);
+    const imageInfo = getImageFor(tool.name, index);
+    const imageUrl = tool.image ? `${tool.image}${cacheBuster}` : imageInfo.url;
+    const imageHint = tool.image ? slugify(tool.name) : imageInfo.hint;
+
     return {
         id: `${slugify(tool.name)}-${index}`,
         name: tool.name,
@@ -74,8 +82,8 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
         categories: tool.category ? [tool.category] : ['General'],
         pricing: 'Free' as Pricing, // Placeholder
         source: tool.source,
-        image: tool.image || image.url,
-        imageHint: tool.image ? slugify(tool.name) : image.hint,
+        image: imageUrl,
+        imageHint: imageHint,
     }
 });
 
