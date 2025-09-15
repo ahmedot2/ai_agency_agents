@@ -40,7 +40,6 @@ export function ToolCard({ tool }: ToolCardProps) {
         </div>
         <CardTitle className="text-lg leading-tight">{tool.name}</CardTitle>
         <div className="flex flex-wrap gap-2 pt-2">
-            <Badge variant={getPricingVariant(tool.pricing)}>{tool.pricing}</Badge>
             {tool.categories.slice(0, 2).map(cat => (
                 <Badge key={cat} variant="outline">{cat}</Badge>
             ))}
