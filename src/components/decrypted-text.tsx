@@ -20,7 +20,7 @@ interface DecryptedTextProps {
 
 const DecryptedText: React.FC<DecryptedTextProps> = ({
   text,
-  speed = 50,
+  speed = 30,
   maxIterations: givenMaxIterations,
   characters = defaultCharacters,
   animateOn = 'hover',
@@ -35,7 +35,7 @@ const DecryptedText: React.FC<DecryptedTextProps> = ({
   const elementRef = useRef<HTMLDivElement>(null);
   const hasAnimatedInView = useRef(false);
 
-  const maxIterations = givenMaxIterations ?? text.length * 2;
+  const maxIterations = givenMaxIterations ?? text.length;
 
   const getRevealOrder = useCallback((length: number, direction: DecryptedTextProps['revealDirection']) => {
     const indices = Array.from({ length }, (_, i) => i);
@@ -82,36 +82,27 @@ const DecryptedText: React.FC<DecryptedTextProps> = ({
         lastFrameTime = currentTime;
         
         let allRevealed = true;
-        let changed = false;
+        
+        const revealCount = Math.ceil(iterations / maxIterations * originalChars.length);
+        const charsToReveal = revealOrder.slice(0, revealCount);
 
         const newText = originalChars.map((char, i) => {
             if (revealed[i]) return char;
-            allRevealed = false;
             
-            const revealIndexTarget = Math.floor(iterations / maxIterations * revealOrder.length);
-            const shouldReveal = revealOrder.slice(0, revealIndexTarget).includes(i);
-            
-            if (shouldReveal) {
+            if (charsToReveal.includes(i)) {
                 revealed[i] = true;
-                changed = true;
                 return originalChars[i];
-            } else {
-                const randomChar = characters[Math.floor(Math.random() * characters.length)];
-                if (newTextArr[i] !== randomChar) {
-                    newTextArr[i] = randomChar;
-                    changed = true;
-                }
-                return randomChar;
             }
+            
+            allRevealed = false;
+            return characters[Math.floor(Math.random() * characters.length)];
         });
 
-        if (changed) {
-            setDisplayText(newText.join(''));
-        }
+        setDisplayText(newText.join(''));
 
         iterations++;
         
-        if (allRevealed || iterations > maxIterations * 1.5) {
+        if (allRevealed) {
             setDisplayText(text);
             setIsAnimating(false);
             if(animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
