@@ -3,11 +3,26 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { Tool } from "@/lib/types";
+import type { Tool, Pricing } from "@/lib/types";
 import { ArrowUpRight } from "lucide-react";
 
 interface ToolCardProps {
   tool: Tool;
+}
+
+const getPricingVariant = (pricing: Pricing) => {
+    switch (pricing) {
+        case 'Free':
+            return 'success';
+        case 'Freemium':
+            return 'warning';
+        case 'Paid':
+            return 'default';
+        case 'Contact for pricing':
+            return 'secondary';
+        default:
+            return 'secondary';
+    }
 }
 
 export function ToolCard({ tool }: ToolCardProps) {
@@ -25,7 +40,7 @@ export function ToolCard({ tool }: ToolCardProps) {
         </div>
         <CardTitle className="text-lg leading-tight">{tool.name}</CardTitle>
         <div className="flex flex-wrap gap-2 pt-2">
-            <Badge variant="secondary">{tool.pricing}</Badge>
+            <Badge variant={getPricingVariant(tool.pricing)}>{tool.pricing}</Badge>
             {tool.categories.slice(0, 2).map(cat => (
                 <Badge key={cat} variant="outline">{cat}</Badge>
             ))}
