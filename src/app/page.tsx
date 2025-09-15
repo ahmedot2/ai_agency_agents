@@ -12,6 +12,7 @@ import { ArrowRight } from "lucide-react";
 import GradientText from "@/components/gradient-text";
 import GooeyNav from '@/components/gooey-nav';
 import DecryptedText from '@/components/decrypted-text';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export default function HomePage() {
   const featuredTools = tools.slice(0, 8);
@@ -26,6 +27,25 @@ export default function HomePage() {
   const handleTabChange = (index: number) => {
     setActiveTab(index === 0 ? 'tools' : 'directories');
   };
+
+  const faqItems = [
+    {
+      question: "What is AI AGENCY AGENTS?",
+      answer: "AI AGENCY AGENTS is a comprehensive meta-directory designed to help you discover the best AI tools and AI directories available. Our platform aggregates a vast collection of resources, making it easy to find what you need with our AI-powered semantic search.",
+    },
+    {
+      question: "How does the AI-powered search work?",
+      answer: "Our semantic search understands the meaning and context behind your query, not just keywords. This allows it to deliver more relevant and accurate results, helping you find the perfect AI tool for your specific needs, even if you don't know the exact terms to search for.",
+    },
+    {
+      question: "Are the tools and directories on this site vetted?",
+      answer: "We aggregate tools and directories from various reputable public sources. While we don't individually vet every single tool, we provide metrics like Domain Rating (DR) for directories to help you gauge their authority. We are working on adding more community-based verification features.",
+    },
+    {
+        question: "How often is the list of AI tools and directories updated?",
+        answer: "Our lists are updated regularly by automatically pulling in data from multiple top-tier sources. This ensures you have access to the latest and most relevant AI tools and directories as they emerge."
+    }
+  ];
 
   return (
     <>
@@ -106,6 +126,24 @@ export default function HomePage() {
             </div>
         )}
       </div>
+
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 font-headline">Frequently Asked Questions</h2>
+            <Accordion type="single" collapsible className="w-full">
+              {faqItems.map((item, index) => (
+                <AccordionItem key={index} value={`item-${index + 1}`}>
+                  <AccordionTrigger className="text-lg text-left">{item.question}</AccordionTrigger>
+                  <AccordionContent className="text-base text-muted-foreground">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
