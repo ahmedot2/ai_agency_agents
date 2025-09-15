@@ -5,7 +5,7 @@ import { Pagination } from "@/components/pagination";
 import type { Tool, Pricing } from "@/lib/types";
 
 export const metadata = {
-  title: "Browse AI Tools | AI Insights Hub",
+  title: "Browse AI Tools | AI AGENCY AGENTS",
   description: "Search and filter through thousands of AI tools.",
 };
 

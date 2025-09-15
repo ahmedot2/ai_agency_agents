@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Header } from '@/components/header';
 
 export const metadata: Metadata = {
-  title: 'AI Insights Hub',
+  title: 'AI AGENCY AGENTS',
   description: 'A comprehensive meta-directory aggregating AI tools and AI directories.',
   icons: {
     icon: '/favicon.ico',

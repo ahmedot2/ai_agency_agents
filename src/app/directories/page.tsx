@@ -5,7 +5,7 @@ import { Pagination } from "@/components/pagination";
 import type { Directory } from "@/lib/types";
 
 export const metadata = {
-  title: "Browse AI Directories | AI Insights Hub",
+  title: "Browse AI Directories | AI AGENCY AGENTS",
   description: "Discover the best directories for finding AI tools.",
 };
 
