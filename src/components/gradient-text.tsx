@@ -23,11 +23,6 @@ const GradientText: React.FC<GradientTextProps> = ({
     setIsMounted(true);
   }, []);
 
-  if (!isMounted) {
-    // Render plain text on the server to avoid hydration mismatch
-    return <span className={className}>{children}</span>;
-  }
-
   const gradientStyle = {
     background: `linear-gradient(90deg, ${colors.join(', ')})`,
     backgroundSize: '200% 200%',
@@ -36,11 +31,27 @@ const GradientText: React.FC<GradientTextProps> = ({
     color: 'transparent',
     animation: `gradient-animation ${animationSpeed}s ease infinite`,
   };
+  
+  const keyframes = `
+    @keyframes gradient-animation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  `;
+
+  if (!isMounted) {
+    // Render plain text on the server to avoid hydration mismatch
+    return <span className={className}>{children}</span>;
+  }
 
   return (
-    <span className={cn('inline-block', className)} style={gradientStyle}>
-      {children}
-    </span>
+    <>
+      <style>{keyframes}</style>
+      <span className={cn('inline-block', className)} style={gradientStyle}>
+        {children}
+      </span>
+    </>
   );
 };
 
