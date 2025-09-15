@@ -13,7 +13,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative h-[60vh] flex items-center justify-center text-center overflow-hidden">
+      <section className="relative h-[80vh] flex items-center justify-center text-center overflow-hidden">
         <video
           autoPlay
           loop
@@ -24,12 +24,12 @@ export default function HomePage() {
           <source src="/hero-video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <div className="absolute inset-0 bg-black/50 z-10" />
+        <div className="absolute inset-0 bg-black/60 z-10" />
         <div className="relative z-20 container mx-auto px-4 text-white">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline">
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-4 font-headline">
             Discover AI Tools & Directories
           </h1>
-          <p className="max-w-3xl mx-auto text-lg md:text-xl text-white/80 mb-8">
+          <p className="max-w-3xl mx-auto text-xl md:text-2xl text-white/90 mb-10">
             Your unified platform for the best AI tools and directories. Find what you need with AI-powered semantic search.
           </p>
           <div className="max-w-2xl mx-auto">
