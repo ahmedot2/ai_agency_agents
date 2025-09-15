@@ -15,7 +15,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative h-[80vh] flex items-end justify-center text-center overflow-hidden pb-24">
+      <section className="relative h-[80vh] flex items-end justify-center text-center overflow-hidden">
         <video
           autoPlay
           loop
@@ -27,7 +27,7 @@ export default function HomePage() {
           Your browser does not support the video tag.
         </video>
         <div className="absolute inset-0 bg-black/60 z-10" />
-        <div className="relative z-20 container mx-auto px-4 text-white">
+        <div className="relative z-20 container mx-auto px-4 text-white pb-24">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-4 font-headline">
             <GradientText
               colors={['#29ABE2', '#FF9933', '#29ABE2']}
