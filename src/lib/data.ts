@@ -18,6 +18,23 @@ const slugify = (text: string) => {
   return slug || text.replace(/[^a-z0-9]/gi, '').toLowerCase(); // Fallback for empty slugs
 }
 
+const determinePricing = (tool: any): Pricing => {
+  const toolName = tool.name || '';
+  const toolDescription = tool.description || '';
+  const searchableText = `${toolName.toLowerCase()} ${toolDescription.toLowerCase()}`;
+  
+  if (searchableText.includes('freemium')) {
+    return 'Freemium';
+  }
+  if (searchableText.includes('free')) {
+    return 'Free';
+  }
+  if (searchableText.includes('paid') || searchableText.includes('pro') || searchableText.includes('premium')) {
+    return 'Paid';
+  }
+  return 'Contact for pricing';
+};
+
 const uniqueTools = toolsData.reduce((acc: any[], current) => {
   if (current.name && !acc.find((item) => item.name === current.name)) {
     acc.push(current);
@@ -78,7 +95,7 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
         description: tool.description || 'No description available.',
         url: tool.url || '#',
         categories: tool.category ? [tool.category] : ['General'],
-        pricing: 'Free' as Pricing, // Placeholder
+        pricing: determinePricing(tool),
         source: tool.source,
         image: imageUrl,
         imageHint: imageHint,
