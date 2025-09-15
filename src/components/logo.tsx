@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn("flex items-center gap-2", className)}>
       <BrainCircuit className="h-6 w-6 text-primary" />
-      <span className="font-bold text-lg font-headline tracking-tight">AI Insights Hub</span>
+      <span className="font-bold text-lg font-headline tracking-tight">AI AGENCY AGENTS, AAA</span>
     </Link>
   );
 }
