@@ -32,6 +32,7 @@ export function FilterControls({ isDirectoryPage = false }: FilterControlsProps)
       currentParams.append(type, value);
     }
     
+    currentParams.set('page', '1');
     router.push(`${pathname}?${currentParams.toString()}`);
   }, [searchParams, pathname, router]);
 
@@ -42,6 +43,7 @@ export function FilterControls({ isDirectoryPage = false }: FilterControlsProps)
     } else {
         currentParams.set(type, value);
     }
+    currentParams.set('page', '1');
     router.push(`${pathname}?${currentParams.toString()}`);
   }, [searchParams, pathname, router]);
 
@@ -50,7 +52,12 @@ export function FilterControls({ isDirectoryPage = false }: FilterControlsProps)
     router.push(pathname);
   };
   
-  const hasActiveFilters = searchParams.toString().length > 0;
+  const hasActiveFilters = (() => {
+    const params = new URLSearchParams(Array.from(searchParams.entries()));
+    params.delete('page');
+    return params.toString().length > 0;
+  })();
+
   const categories = isDirectoryPage ? allCategories.directories : allCategories.tools;
 
   return (
