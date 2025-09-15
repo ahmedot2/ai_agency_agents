@@ -7,6 +7,7 @@ import { tools, directories } from "@/lib/data";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import GradientText from "@/components/gradient-text";
 
 export default function HomePage() {
   const featuredTools = tools.slice(0, 8);
@@ -28,7 +29,12 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-black/60 z-10" />
         <div className="relative z-20 container mx-auto px-4 text-white">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-4 font-headline">
-            Discover AI Tools & Directories
+            <GradientText
+              colors={['#29ABE2', '#FF9933', '#29ABE2']}
+              animationSpeed={10}
+            >
+              Discover AI Tools & Directories
+            </GradientText>
           </h1>
           <div className="max-w-2xl mx-auto">
             <SearchBar />
