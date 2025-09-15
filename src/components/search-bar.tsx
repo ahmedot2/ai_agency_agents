@@ -69,7 +69,7 @@ export function SearchBar() {
             ref={inputRef}
             type="search"
             placeholder="e.g., 'best video editing tools like CapCut'"
-            className="w-full text-lg h-14 pl-4 pr-12 rounded-full shadow-lg"
+            className="w-full text-base h-12 pl-4 pr-12 rounded-full shadow-lg"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -77,7 +77,7 @@ export function SearchBar() {
         </div>
       </PopoverTrigger>
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
-        <ScrollArea className="max-h-[60vh] p-4">
+        <ScrollArea className="max-h-[50vh] p-4">
           {reasoning && (
              <Alert className="mb-4 bg-primary/10 border-primary/20">
               <Lightbulb className="h-4 w-4 text-primary" />
