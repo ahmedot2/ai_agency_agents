@@ -1,3 +1,4 @@
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToolCard } from "@/components/tool-card";
 import { DirectoryCard } from "@/components/directory-card";
@@ -29,12 +30,17 @@ export default function HomePage() {
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-4 font-headline">
             Discover AI Tools & Directories
           </h1>
-          <p className="max-w-3xl mx-auto text-xl md:text-2xl text-white/90 mb-10">
-            Your unified platform for the best AI tools and directories. Find what you need with AI-powered semantic search.
-          </p>
           <div className="max-w-2xl mx-auto">
             <SearchBar />
           </div>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16 bg-background">
+        <div className="container mx-auto px-4 text-center">
+            <p className="max-w-3xl mx-auto text-xl md:text-2xl text-foreground/90">
+                Your unified platform for the best AI tools and directories. Find what you need with AI-powered semantic search.
+            </p>
         </div>
       </section>
 
