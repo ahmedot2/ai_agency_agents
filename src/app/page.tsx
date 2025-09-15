@@ -10,8 +10,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import GradientText from "@/components/gradient-text";
-import ShinyText from "@/components/shiny-text";
 import GooeyNav from '@/components/gooey-nav';
+import DecryptedText from '@/components/decrypted-text';
 
 export default function HomePage() {
   const featuredTools = tools.slice(0, 8);
@@ -59,9 +59,13 @@ export default function HomePage() {
       <section className="py-12 md:py-16 bg-background">
         <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 font-headline">AI AGENCY AGENTS</h2>
-            <ShinyText className="text-xl md:text-2xl text-foreground/90 max-w-3xl">
-                Your unified platform for the best AI tools and directories. Find what you need with AI-powered semantic search.
-            </ShinyText>
+            <div className="text-xl md:text-2xl text-foreground/90 max-w-3xl mx-auto">
+                <DecryptedText
+                    text="Your unified platform for the best AI tools and directories. Find what you need with AI-powered semantic search."
+                    animateOn="view"
+                    revealDirection="center"
+                />
+            </div>
         </div>
       </section>
 
