@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import GradientText from "@/components/gradient-text";
+import ShinyText from "@/components/shiny-text";
 
 export default function HomePage() {
   const featuredTools = tools.slice(0, 8);
@@ -44,9 +45,9 @@ export default function HomePage() {
 
       <section className="py-12 md:py-16 bg-background">
         <div className="container mx-auto px-4 text-center">
-            <p className="max-w-3xl mx-auto text-xl md:text-2xl text-foreground/90">
+            <ShinyText className="text-xl md:text-2xl text-foreground/90 max-w-3xl">
                 Your unified platform for the best AI tools and directories. Find what you need with AI-powered semantic search.
-            </p>
+            </ShinyText>
         </div>
       </section>
 
