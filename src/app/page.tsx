@@ -1,5 +1,7 @@
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+'use client';
+
+import { useState } from 'react';
 import { ToolCard } from "@/components/tool-card";
 import { DirectoryCard } from "@/components/directory-card";
 import { SearchBar } from "@/components/search-bar";
@@ -9,10 +11,21 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import GradientText from "@/components/gradient-text";
 import ShinyText from "@/components/shiny-text";
+import GooeyNav from '@/components/gooey-nav';
 
 export default function HomePage() {
   const featuredTools = tools.slice(0, 8);
   const featuredDirectories = directories.slice(0, 8);
+  const [activeTab, setActiveTab] = useState('tools');
+
+  const navItems = [
+    { label: "AI Tools" },
+    { label: "AI Directories" },
+  ];
+  
+  const handleTabChange = (index: number) => {
+    setActiveTab(index === 0 ? 'tools' : 'directories');
+  };
 
   return (
     <>
@@ -52,40 +65,41 @@ export default function HomePage() {
       </section>
 
       <div className="container mx-auto px-4 py-8 md:py-12">
-        <Tabs defaultValue="tools" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 md:w-[400px] mx-auto mb-8">
-            <TabsTrigger value="tools">AI Tools</TabsTrigger>
-            <TabsTrigger value="directories">AI Directories</TabsTrigger>
-          </TabsList>
-          <TabsContent value="tools">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {featuredTools.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} />
-              ))}
+        <div className="w-full flex justify-center mb-8">
+            <GooeyNav items={navItems} onTabChange={handleTabChange} />
+        </div>
+        {activeTab === 'tools' && (
+            <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {featuredTools.map((tool) => (
+                    <ToolCard key={tool.id} tool={tool} />
+                ))}
+                </div>
+                <div className="text-center mt-8">
+                <Button asChild variant="outline">
+                    <Link href="/tools">
+                    Browse All Tools <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+                </div>
             </div>
-            <div className="text-center mt-8">
-              <Button asChild variant="outline">
-                <Link href="/tools">
-                  Browse All Tools <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+        )}
+        {activeTab === 'directories' && (
+            <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {featuredDirectories.map((dir) => (
+                    <DirectoryCard key={dir.id} directory={dir} />
+                ))}
+                </div>
+                <div className="text-center mt-8">
+                <Button asChild variant="outline">
+                    <Link href="/directories">
+                    Browse All Directories <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+                </div>
             </div>
-          </TabsContent>
-          <TabsContent value="directories">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {featuredDirectories.map((dir) => (
-                <DirectoryCard key={dir.id} directory={dir} />
-              ))}
-            </div>
-            <div className="text-center mt-8">
-              <Button asChild variant="outline">
-                <Link href="/directories">
-                  Browse All Directories <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </TabsContent>
-        </Tabs>
+        )}
       </div>
     </>
   );
