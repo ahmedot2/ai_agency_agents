@@ -81,7 +81,6 @@ const GooeyNav: React.FC<GooeyNavProps> = ({ items, onTabChange, className }) =>
         className
         )}
         onMouseLeave={handleMouseLeave}
-        style={{ filter: `url(#gooey)` }}
     >
       {items.map((item, index) => (
         <button
@@ -97,10 +96,11 @@ const GooeyNav: React.FC<GooeyNavProps> = ({ items, onTabChange, className }) =>
         </button>
       ))}
       <motion.div
-        className="absolute z-0 h-[calc(100%-8px)] top-[4px] rounded-full bg-background shadow-sm"
+        className="absolute z-0 h-[calc(100%-8px)] top-[4px] rounded-full bg-primary shadow-sm"
         style={{
           left: springX,
           width: springWidth,
+          filter: `url(#gooey)`,
         }}
       />
       <svg width="0" height="0" className="absolute">
