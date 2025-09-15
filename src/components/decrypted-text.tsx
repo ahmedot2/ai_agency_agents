@@ -21,7 +21,7 @@ interface DecryptedTextProps {
 const DecryptedText: React.FC<DecryptedTextProps> = ({
   text,
   speed = 50,
-  maxIterations = 10,
+  maxIterations: givenMaxIterations,
   characters = defaultCharacters,
   animateOn = 'hover',
   revealDirection = 'forward',
@@ -35,40 +35,52 @@ const DecryptedText: React.FC<DecryptedTextProps> = ({
   const elementRef = useRef<HTMLDivElement>(null);
   const hasAnimatedInView = useRef(false);
 
+  const maxIterations = givenMaxIterations ?? text.length;
+
   const scramble = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
 
     let iterations = 0;
     const originalChars = text.split('');
+    const newTextArr = [...originalChars];
     const revealed = new Array(originalChars.length).fill(false);
     const revealOrder = getRevealOrder(originalChars.length, revealDirection);
-    let revealIndex = 0;
-
+    
     intervalRef.current = setInterval(() => {
-      if (iterations >= maxIterations * originalChars.length) {
-        if (intervalRef.current) clearInterval(intervalRef.current);
-        setDisplayText(text);
-        setIsAnimating(false);
-        return;
-      }
-      
-      const newText = originalChars.map((char, index) => {
-        if (revealed[index]) {
-          return char;
+      let changed = false;
+      for (let i = 0; i < originalChars.length; i++) {
+        if (revealed[i]) continue;
+        
+        const randomChar = characters[Math.floor(Math.random() * characters.length)];
+        if (newTextArr[i] !== randomChar) {
+          newTextArr[i] = randomChar;
+          changed = true;
         }
-        return characters[Math.floor(Math.random() * characters.length)];
-      }).join('');
-      setDisplayText(newText);
-      
-      if (iterations % maxIterations === 0 && revealIndex < revealOrder.length) {
-          const indexToReveal = revealOrder[revealIndex];
+      }
+
+      if (changed) {
+        setDisplayText(newTextArr.join(''));
+      }
+
+      if (iterations % Math.floor(maxIterations / revealOrder.length) === 0) {
+        const indexToReveal = revealOrder[Math.floor(iterations / (maxIterations / revealOrder.length))];
+        if (indexToReveal !== undefined) {
+          newTextArr[indexToReveal] = originalChars[indexToReveal];
           revealed[indexToReveal] = true;
-          revealIndex++;
+          setDisplayText(newTextArr.join(''));
+        }
       }
 
       iterations++;
+
+      if (iterations >= maxIterations) {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        setDisplayText(text);
+        setIsAnimating(false);
+      }
     }, speed);
+
   }, [text, speed, maxIterations, characters, revealDirection, isAnimating]);
 
   const getRevealOrder = (length: number, direction: DecryptedTextProps['revealDirection']) => {
