@@ -2,10 +2,8 @@ import { Logo } from "./logo";
 
 export function Header() {
   return (
-    <header className="py-4 px-4 sm:px-6 lg:px-8 border-b">
-      <div className="container mx-auto">
-        <Logo />
-      </div>
+    <header className="absolute top-0 left-0 z-50 p-4 sm:p-6 lg:p-8">
+      <Logo />
     </header>
   );
 }
