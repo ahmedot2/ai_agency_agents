@@ -32,8 +32,6 @@ const uniqueDirectories = directoriesData.reduce((acc: any[], current) => {
     return acc;
   }, []);
 
-const cacheBuster = `?v=${new Date().getTime()}`;
-
 const getImageFor = (name: string, index: number, isDirectory = false) => {
   let imageUrl;
   let imageHint = 'website screenshot';
@@ -71,7 +69,7 @@ const getImageFor = (name: string, index: number, isDirectory = false) => {
 
 export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
     const imageInfo = getImageFor(tool.name, index);
-    const imageUrl = tool.image ? `${tool.image}` : imageInfo.url;
+    const imageUrl = tool.image || imageInfo.url;
     const imageHint = tool.image ? slugify(tool.name) : imageInfo.hint;
 
     return {
@@ -82,7 +80,7 @@ export const tools: Tool[] = uniqueTools.map((tool: any, index: number) => {
         categories: tool.category ? [tool.category] : ['General'],
         pricing: 'Free' as Pricing, // Placeholder
         source: tool.source,
-        image: `${imageUrl}${imageUrl.includes('picsum.photos') ? '' : cacheBuster}`,
+        image: imageUrl,
         imageHint: imageHint,
     }
 }).filter(tool => tool.name);
@@ -100,7 +98,7 @@ export const directories: Directory[] = uniqueDirectories
         categories: ['General AI Tools'], // Placeholder
         source: dir.source,
         verified: false, // Placeholder,
-        image: `${image.url}${image.url.includes('picsum.photos') ? '' : cacheBuster}`,
+        image: image.url,
         imageHint: image.hint
     }
 }).filter(dir => dir.name);
